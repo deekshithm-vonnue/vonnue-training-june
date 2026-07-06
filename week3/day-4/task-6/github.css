@@ -1,0 +1,21 @@
+* {
+  padding: 0;
+}
+
+.about-container {
+  display: flex;
+  margin-inline: auto;
+  max-width: 600px;
+}
+
+#user-image {
+  border-radius: 50%;
+  height: 200px;
+}
+#list {
+  list-style: none;
+}
+.lang-container {
+  display: flex;
+  gap: 20px;
+}

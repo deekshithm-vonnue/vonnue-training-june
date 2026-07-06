@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="weather.css">
+  <script src="weather.js" async></script>
+    <title>Weather updates</title>
+  </head>
+  <body>
+    <div class="card-container">
+      <div>
+        
+        <div class="card">
+       <h1>Weathe Updates</h1>
+       <div> 
+          <input placeholder="Search" id="input-box">
+          <button onclick="sessionTimeout()">
+            Fetch
+          </button>
+       </div>
+        <div>Temperature: <span id="temperature" class="fetching">Loading</span></div>
+        <div>Wind speed: <span id="windspeed" class="fetching">Loading</span></div>
+        <div>Weather code: <span id="weathercode" class="fetching">Loading</span></div>
+        <div></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

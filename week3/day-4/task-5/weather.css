@@ -1,0 +1,47 @@
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+}
+.card {
+  background-color: aqua;
+  padding: 0px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  border-radius: 12px;
+}
+.card h1 {
+  font-size: 52px;
+}
+.card > div {
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  font-size: 28px;
+}
+
+.fetching {
+  background: linear-gradient(
+    90deg,
+    rgba(46, 132, 166, 1) 0%,
+    rgba(165, 48, 48, 1) 0%,
+    rgba(91, 179, 129, 1) 100%,
+    rgba(237, 221, 83, 1) 35%
+  );
+  background-size: 400% 400%;
+  animation: 1s infinite loading;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
