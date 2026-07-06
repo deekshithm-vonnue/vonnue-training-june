@@ -19,10 +19,24 @@ const newContent = document.createTextNode("No results found");
 noResult.appendChild(newContent);
 
 //live search
-function livesearch() {
+function livesearch(searchValue = null) {
   console.log(document.getElementById("searchbox"));
+  if (searchValue !== null) {
+    document.getElementById("searchbox").value = searchValue;
+  }
   let searchQuery = document.getElementById("searchbox").value;
+
   console.log(searchQuery);
+  let newUrl = new URL(
+    `/week3/day-4/task-8/service.html?search=${searchQuery}`,
+    window.location.href,
+  );
+  console.log(newUrl);
+
+  history.pushState(searchQuery, null, newUrl);
+  console.log(window.history.length);
+  console.log(window.history);
+
   let flag = 0;
   for (let i = 0; i < articles.length; i++) {
     let text = articles[i].innerHTML;
@@ -57,7 +71,7 @@ searchInput.addEventListener(
   "keyup",
   debounce((e) => {
     livesearch();
-  }, 300),
+  }, 1000),
 );
 
 //clear buttton
@@ -67,4 +81,21 @@ const BUTTONOBJ = document.getElementById("clear");
 BUTTONOBJ.addEventListener("click", (e) => {
   document.getElementById("searchbox").value = "";
   livesearch();
+});
+
+window.addEventListener("load", (event) => {
+  reload();
+});
+
+function reload() {
+  const params = new URLSearchParams(window.location.search);
+  let searchValue = null;
+
+  searchValue = params.get("search");
+  console.log(searchValue);
+  livesearch(searchValue);
+}
+
+window.addEventListener("popstate", (event) => {
+  livesearch(event.state);
 });
