@@ -1,4 +1,4 @@
-//chaining async 
+//chaining async
 function getUser() {
   return new Promise((resolve) => {
     const users = [{ id: 1, name: "deekshith" }];
@@ -146,9 +146,9 @@ async function parallelExample() {
 parallelExample();
 
 //forEach async bug
-[1, 2, 3].forEach(async() => {
-  await new Promise(resolve => setTimeout(resolve, 10));
-  throw new Error('Error!');
+[1, 2, 3].forEach(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  throw new Error("Error!");
 });
 
 Promise.all(

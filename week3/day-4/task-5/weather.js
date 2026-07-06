@@ -74,9 +74,7 @@ function sessionTimeout() {
       let code = sessionStorage.getItem("weathercode");
       renderData(temp, speed, code);
     } else liveWeatherUpdates();
-  }
-  else
-    searchCity(inputValue);
+  } else searchCity(inputValue);
 }
 
 async function searchCity(inputValue) {

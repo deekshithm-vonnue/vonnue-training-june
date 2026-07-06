@@ -54,7 +54,7 @@ const intersectionObserver = new IntersectionObserver((entries) => {
       `https://jsonplaceholder.typicode.com/posts?_start=${loadCount * 10}&_limit=10`,
     );
   } else {
-        retries.style.display = "none";
+    retries.style.display = "none";
     sentinel.textContent = "End of feed";
   }
 });

@@ -56,6 +56,6 @@ fetch("https://jsonplaceholder.typicode.com/posts/", {
     }
   });
 
-setTimeout(()=>{
-    controller.abort();
-},5)
+setTimeout(() => {
+  controller.abort();
+}, 5);

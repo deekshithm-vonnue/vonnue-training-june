@@ -17,7 +17,7 @@ const noResult = document.createElement("div");
 noResult.setAttribute("id", "notfound");
 const newContent = document.createTextNode("No results found");
 noResult.appendChild(newContent);
-
+let newUrl;
 //live search
 function livesearch(searchValue = null) {
   console.log(document.getElementById("searchbox"));
@@ -25,17 +25,14 @@ function livesearch(searchValue = null) {
     document.getElementById("searchbox").value = searchValue;
   }
   let searchQuery = document.getElementById("searchbox").value;
-
-  console.log(searchQuery);
-  let newUrl = new URL(
+  newUrl = new URL(
     `/week3/day-4/task-8/service.html?search=${searchQuery}`,
     window.location.href,
   );
-  console.log(newUrl);
+  // console.log(newUrl);
 
-  history.pushState(searchQuery, null, newUrl);
-  console.log(window.history.length);
-  console.log(window.history);
+  //console.log(window.history.length);
+  //console.log(window.history);
 
   let flag = 0;
   for (let i = 0; i < articles.length; i++) {
@@ -71,6 +68,11 @@ searchInput.addEventListener(
   "keyup",
   debounce((e) => {
     livesearch();
+    history.pushState(
+      { q: document.getElementById("searchbox").value },
+      null,
+      newUrl,
+    );
   }, 1000),
 );
 
@@ -92,10 +94,14 @@ function reload() {
   let searchValue = null;
 
   searchValue = params.get("search");
-  console.log(searchValue);
+  // console.log(searchValue);
   livesearch(searchValue);
 }
 
 window.addEventListener("popstate", (event) => {
-  livesearch(event.state);
+  if (event.state.q !== null) {
+    livesearch(event.state.q);
+  } else {
+    livesearch();
+  }
 });
