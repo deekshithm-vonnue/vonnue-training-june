@@ -48,6 +48,19 @@
   display: flex;
 }
 
+.back-top {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  background: rgb(28, 128, 158);
+  color: wheat;
+  border-radius: 4px;
+}
+.back-top:hover {
+  background-color: red;
+}
+
 @media (min-width: 1024px) {
   .hamburger {
     display: none;
