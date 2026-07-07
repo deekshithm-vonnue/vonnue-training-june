@@ -1,10 +1,13 @@
-import { debounce, fetchJSON } from "./js/utils.js";
-import { darkMode } from "./js/dark-mode.js";
-import { openNavbar, closeNavbar } from "./js/nav.js";
+import { debounce, fetchJSON } from "../js/utils.js";
+import { darkMode } from "../js/dark-mode.js";
+import { openNavbar, closeNavbar } from "../js/nav.js";
+
+
 let dark = document.getElementById("dark");
 let open = document.getElementsByClassName("hamburger")[0];
 let close = document.getElementById("close");
-console.log(open);
+
+
 dark.addEventListener("click", (event) => {
   darkMode();
 });
@@ -15,3 +18,7 @@ open.addEventListener("click", (event) => {
 close.addEventListener("click", (event) => {
   closeNavbar();
 });
+
+
+
+// validator();

@@ -26,4 +26,4 @@ export function debounce(func, delay) {
     }, delay);
   };
 }
-showToast();
+

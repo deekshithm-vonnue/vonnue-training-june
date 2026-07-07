@@ -9,44 +9,43 @@
     />
     <meta name="author" content="Deekshith-M" />
     <meta name="Keywords" content="HTML, IT, Xeon" />
-    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="../index/index.css" />
     <script
       src="https://kit.fontawesome.com/7640376b78.js"
       crossorigin="anonymous"
     ></script>
-    <script src="dark-mode.js" defer></script>
+    <!-- <script src="dark-mode.js" defer></script> -->
+    <script type="module" src="main.js" defer></script>
     <title>About</title>
   </head>
   <body>
     <dialog class="drawer-log">
       <div id="nav-Bar" class="overlay">
-        <a
-          id="close"
-          style="text-align: end; cursor: pointer"
-          onclick="closeNavbar()"
-          >&times;</a
-        >
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a> <a href="services.html">Services</a>
-        <a href="team.html">Team</a> <a href="contact.html">Contact</a>
+        <a id="close" style="text-align: end; cursor: pointer">&times;</a>
+        <a href="../index/index.html" aria-current="page">Home</a>
+        <a href="../about/about.html">About</a>
+        <a href="../services/services.html">Services</a>
+        <a href="../team/team.html">Team</a>
+        <a href="../contact/contact.html">Contact</a>
       </div>
     </dialog>
     <header class="header-container">
       <div>
-        <button class="hamburger" onclick="openNavbar()" aria-expanded="false">
+        <button class="hamburger" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
       <div>
         <nav>
-          <a href="index.html" aria-current="page">Home</a> |
-          <a href="about.html">About</a> |
-          <a href="services.html">Services</a> | <a href="team.html">Team</a> |
-          <a href="contact.html">Contact</a> |
+          <a href="../index/index.html" aria-current="page">Home</a> |
+          <a href="../about/about.html">About</a> |
+          <a href="../services/services.html">Services</a> |
+          <a href="../team/team.html">Team</a> |
+          <a href="../contact/contact.html">Contact</a> |
         </nav>
       </div>
       <div>
-        <input type="checkbox" id="dark" name="dark" onclick="darkMode()" />
+        <input type="checkbox" id="dark" name="dark" />
         <label for="dark">dark</label>
       </div>
     </header>
