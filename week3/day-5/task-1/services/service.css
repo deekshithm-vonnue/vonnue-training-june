@@ -1,3 +1,6 @@
+html{
+   scroll-behavior: smooth;
+}
 .accordian {
   width: 100%;
   text-align: start;
@@ -14,4 +17,28 @@
 .panel {
   display: none;
   padding-left: 10px;
+}
+.articles{
+   border: 1px solid black;
+     transition: 3s ease;
+}
+.visible {
+  border: 10px solid yellow;
+}
+.progress-box {
+  width: 50%;
+  position: fixed;
+  left: 100px;
+  height: 10px;
+  background-color: red;
+  margin: 40px;
+}
+#progress-bar {
+  position: fixed;
+  width: 0px;
+  height: 10px;
+  z-index: 1;
+  background-color: green;
+
+  transition: width 1s;
 }

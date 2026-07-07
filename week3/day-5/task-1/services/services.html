@@ -17,18 +17,24 @@
     ></script>
     <!-- <script src="dark-mode.js" defer></script> -->
     <script type="module" src="../index/main.js" defer></script>
-     <script type="module" src="service.js" defer></script>
+    <script type="module" src="service.js" defer></script>
     <title>Services</title>
   </head>
   <body>
+    <div class="progress-box">
+      <div id="progress-bar"></div>
+    </div>
     <dialog class="drawer-log">
       <div id="nav-Bar" class="overlay">
         <a id="close" style="text-align: end; cursor: pointer">&times;</a>
         <a href="../index/index.html" aria-current="page">Home</a>
-        <a href="../about/about.html">About</a> <a href="../services/services.html">Services</a>
-        <a href="../team/team.html">Team</a> <a href="../contact/contact.html">Contact</a>
+        <a href="../about/about.html">About</a>
+        <a href="../services/services.html">Services</a>
+        <a href="../team/team.html">Team</a>
+        <a href="../contact/contact.html">Contact</a>
       </div>
     </dialog>
+
     <header class="header-container">
       <div>
         <button class="hamburger" aria-expanded="false">
@@ -37,9 +43,11 @@
       </div>
       <div>
         <nav>
-       <a href="../index/index.html" aria-current="page">Home</a> |
-        <a href="../about/about.html">About</a> | <a href="../services/services.html">Services</a> |
-        <a href="../team/team.html">Team</a> | <a href="../contact/contact.html">Contact</a> |
+          <a href="../index/index.html" aria-current="page">Home</a> |
+          <a href="../about/about.html">About</a> |
+          <a href="../services/services.html">Services</a> |
+          <a href="../team/team.html">Team</a> |
+          <a href="../contact/contact.html">Contact</a> |
         </nav>
       </div>
       <div>
@@ -51,7 +59,7 @@
       <header>
         <h1>Services</h1>
       </header>
-      <article>
+      <article class="articles">
         <div>
           <div>
             <h2>Product Design Services</h2>
@@ -121,7 +129,7 @@
         </div>
       </article>
 
-      <article>
+      <article class="articles">
         <div>
           <div>
             <h2>Custom Software Development Services</h2>
@@ -156,7 +164,7 @@
           <a href="tel:9876765678"> Call for Enqurey </a>
         </div>
       </article>
-      <article>
+      <article class="articles">
         <div>
           <div>
             <h2>SaaS Development</h2>
@@ -329,7 +337,7 @@
       </section>
     </main>
     <footer>
-       <button class="back-top">back to top</button>
+      <button class="back-top">back to top</button>
       <div>
         <p>&copy; 2026 Xeon. All Rights Reserved.</p>
       </div>
