@@ -30,7 +30,7 @@ function closeAll(panels) {
 
 Array.from(accordian).forEach((element, index) => {
   element.addEventListener("keydown", (event) => {
-    let nextind = 0;
+    let nextind;
     switch (event.key) {
       case "ArrowDown":
         event.preventDefault();
@@ -46,9 +46,11 @@ Array.from(accordian).forEach((element, index) => {
       case "Home":
         event.preventDefault();
         accordian[0].focus();
+        break;
       case "End":
         event.preventDefault();
         accordian[accordian.length - 1].focus();
+        break;
       case "Enter":
         var panel = element.nextElementSibling;
         closeAll(panel);
@@ -60,8 +62,9 @@ Array.from(accordian).forEach((element, index) => {
           panel.style.display = "block";
           element.ariaExpanded = "true";
         }
+        break;
       case "Space":
-        var panel = element.nextElementSibling;
+        //    var panel = element.nextElementSibling;
         closeAll(panel);
         if (panel.style.display == "block") {
           panel.style.display = "none";
@@ -71,6 +74,7 @@ Array.from(accordian).forEach((element, index) => {
           panel.style.display = "block";
           element.ariaExpanded = "true";
         }
+        break;
     }
   });
 });

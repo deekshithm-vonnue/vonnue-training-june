@@ -16,7 +16,6 @@ export function openNavbar() {
   dialog[0].showModal();
 }
 
-
 export function closeNavbar() {
   const element = document.getElementById("nav-Bar");
   const dialog = document.getElementsByClassName("drawer-log");

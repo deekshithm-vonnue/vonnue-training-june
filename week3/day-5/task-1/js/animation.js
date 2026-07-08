@@ -12,7 +12,7 @@ export function liveAnimation() {
         console.log(element);
         element.classList.add("visible");
       } else {
-         entry.target.classList.remove("visible");
+        entry.target.classList.remove("visible");
       }
     });
   };
@@ -24,14 +24,15 @@ export function liveAnimation() {
   });
 }
 
-export function progressBar(){
-const progressBar = document.getElementById("progress-bar");
-const setProgressBar = () => {
-  let progressWidth = (window.scrollY / document.body.scrollHeight) * 100;
-  progressBar.style.width = progressWidth + "%";
-  // requestAnimationFrame(setProgressBar());
-};
-if (progressBar) {
-  window.addEventListener("scroll", setProgressBar);
+export function progressBar() {
+  const progressBar = document.getElementById("progress-bar");
+  const setProgressBar = () => {
+    let progressWidth = (window.scrollY / document.body.scrollHeight) * 100;
+    progressBar.style.width = progressWidth + "%";
+    // requestAnimationFrame(setProgressBar());
+  };
+  if (progressBar) {
+    window.addEventListener("scroll", setProgressBar);
+  }
+  requestAnimationFrame(setProgressBar);
 }
-requestAnimationFrame(setProgressBar);}

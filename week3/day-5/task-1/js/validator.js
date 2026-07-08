@@ -65,4 +65,3 @@ export class FormValidator {
     return result;
   }
 }
-

@@ -40,11 +40,11 @@ function nextImage() {
   }
 }
 
-prev.addEventListener("click", (e) => {
+prev.addEventListener("click", () => {
   prevImage();
 });
 
-next.addEventListener("click", (e) => {
+next.addEventListener("click", () => {
   nextImage();
 });
 

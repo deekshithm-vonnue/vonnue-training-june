@@ -1,5 +1,5 @@
-html{
-   scroll-behavior: smooth;
+html {
+  scroll-behavior: smooth;
 }
 .accordian {
   width: 100%;
@@ -18,9 +18,9 @@ html{
   display: none;
   padding-left: 10px;
 }
-.articles{
-   border: 1px solid black;
-     transition: 3s ease;
+.articles {
+  border: 1px solid black;
+  transition: 3s ease;
 }
 .visible {
   border: 10px solid yellow;
@@ -48,7 +48,6 @@ html{
   gap: 13px;
 }
 
-
 .hidden {
   display: none;
 }
@@ -56,16 +55,15 @@ html{
 .highlight {
   background-color: yellow;
 }
-.grid-container{
+.grid-container {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   gap: 10px;
 }
 
-.grid{
+.grid {
   display: flex;
   flex-direction: column;
-  gap:10px;
+  gap: 10px;
   background-color: lightblue;
-
 }

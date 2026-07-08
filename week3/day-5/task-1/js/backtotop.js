@@ -9,7 +9,7 @@ export function backtotop() {
     }
   };
 
-  backTop[0].addEventListener("click", (e) => {
+  backTop[0].addEventListener("click", () => {
     document.body.scrollTop = 0;
     document.documentElement.scrollTop = 0;
   });

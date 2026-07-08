@@ -17,4 +17,3 @@ window.addEventListener("load", () => {
     .querySelector("html")
     .setAttribute("data-theme", localStorage.getItem("theme"));
 });
-
