@@ -20,4 +20,3 @@ close.addEventListener("click", (event) => {
 
 backtotop();
 
-// validator();

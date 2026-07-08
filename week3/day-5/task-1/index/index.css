@@ -61,6 +61,42 @@
   background-color: red;
 }
 
+#loader {
+  display: block;
+  height: 30px;
+  width: 30px;
+  border: 4px solid grey;
+  border-top-color: green;
+  border-radius: 50%;
+  margin: auto;
+  animation: infinite 1s spin;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+#retry {
+  margin: auto;
+}
+
+.grid-container{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr ;
+  gap: 10px;
+}
+
+.grid{
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+  background-color: lightblue;
+
+}
 @media (min-width: 1024px) {
   .hamburger {
     display: none;

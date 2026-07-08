@@ -15,7 +15,7 @@
       crossorigin="anonymous"
     ></script>
     <script type="module" src="main.js" defer></script>
-
+    <script type="module" src="script.js" defer></script>
     <title>Xeon</title>
     <meta property="og:title" content="Xeon" />
     <meta property="og:type" content="Website" />
@@ -25,9 +25,12 @@
   <body>
     <dialog class="drawer-log">
       <div id="nav-Bar" class="overlay">
+        <a id="close" style="text-align: end; cursor: pointer">&times;</a>
         <a href="../index/index.html" aria-current="page">Home</a>
-        <a href="../about/about.html">About</a> <a href="../services/services.html">Services</a>
-        <a href="../team/team.html">Team</a> <a href="../contact/contact.html">Contact</a>
+        <a href="../about/about.html">About</a>
+        <a href="../services/services.html">Services</a>
+        <a href="../team/team.html">Team</a>
+        <a href="../contact/contact.html">Contact</a>
       </div>
     </dialog>
     <header class="header-container">
@@ -38,9 +41,11 @@
       </div>
       <div>
         <nav>
-       <a href="../index/index.html" aria-current="page">Home</a> |
-        <a href="../about/about.html">About</a> | <a href="../services/services.html">Services</a> |
-        <a href="../team/team.html">Team</a> | <a href="../contact/contact.html">Contact</a> |
+          <a href="../index/index.html" aria-current="page">Home</a> |
+          <a href="../about/about.html">About</a> |
+          <a href="../services/services.html">Services</a> |
+          <a href="../team/team.html">Team</a> |
+          <a href="../contact/contact.html">Contact</a> |
         </nav>
       </div>
       <div>
@@ -240,9 +245,14 @@
         consectetur placeat mollitia ducimus. Dolore asperiores ipsam iure
         fugit, itaque explicabo consectetur.
       </section>
+      <section id="recent-post">
+        <h2>Recent Posts</h2>
+        <div id="loader"></div>
+        <button id="retry" style="display: none">Retry</button>
+      </section>
     </main>
     <footer>
-        <button class="back-top">back to top</button>
+      <button class="back-top">back to top</button>
       <div>
         <p>&copy; 2026 Xeon. All Rights Reserved.</p>
       </div>

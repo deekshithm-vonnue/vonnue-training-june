@@ -42,3 +42,30 @@ html{
 
   transition: width 1s;
 }
+.search-container {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+}
+
+
+.hidden {
+  display: none;
+}
+
+.highlight {
+  background-color: yellow;
+}
+.grid-container{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.grid{
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+  background-color: lightblue;
+
+}

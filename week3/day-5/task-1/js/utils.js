@@ -7,7 +7,7 @@ export async function fetchJSON(url, option) {
     }
 
     const data = await response.json();
-    console.log(data);
+    return data;
   } catch (error) {
     console.log(error.message);
   }
@@ -26,4 +26,3 @@ export function debounce(func, delay) {
     }, delay);
   };
 }
-
