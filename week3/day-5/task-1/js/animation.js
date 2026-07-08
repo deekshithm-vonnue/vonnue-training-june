@@ -5,14 +5,14 @@ export function liveAnimation() {
     threshold: "0.1",
   };
 
-  const callback = (entries, obsever) => {
+  const callback = (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const element = entry.target;
         console.log(element);
         element.classList.add("visible");
       } else {
-        const element = entry.target.classList.remove("visible");
+         entry.target.classList.remove("visible");
       }
     });
   };

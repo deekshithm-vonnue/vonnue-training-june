@@ -49,7 +49,7 @@ function livesearch(searchValue = null) {
 
       if (searchQuery !== "") {
         articles[i].innerHTML = newText;
-        text = text.replace(/(<span class="highlight">|<\/span>)/gim, "");
+         text.replace(/(<span class="highlight">|<\/span>)/gim, "");
       }
       flag = 1;
     } else {
@@ -67,7 +67,7 @@ let searchInput = document.getElementById("searchbox");
 
 searchInput.addEventListener(
   "keyup",
-  debounce((e) => {
+  debounce(() => {
     livesearch();
     history.pushState(
       { q: document.getElementById("searchbox").value },
@@ -81,18 +81,18 @@ searchInput.addEventListener(
 
 const BUTTONOBJ = document.getElementById("clear");
 
-BUTTONOBJ.addEventListener("click", (e) => {
+BUTTONOBJ.addEventListener("click", () => {
   document.getElementById("searchbox").value = "";
   livesearch();
 });
 
-window.addEventListener("load", (event) => {
+window.addEventListener("load", () => {
   reload();
 });
 
 function reload() {
   const params = new URLSearchParams(window.location.search);
-  let searchValue = null;
+  let searchValue ;
 
   searchValue = params.get("search");
   // console.log(searchValue);
