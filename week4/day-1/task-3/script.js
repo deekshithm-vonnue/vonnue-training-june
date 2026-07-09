@@ -78,3 +78,59 @@ createNotification({
   duration: 1000,
   dismissible: true,
 }).show();
+
+//Fixing The QueryBuilder
+
+class SQLQueryBuilder {
+  constructor() {
+    this.query = {
+      select: ["*"],
+      from: "",
+      where: [],
+      limit: null,
+    };
+  }
+
+  select(columns) {
+    this.query.select = Array.isArray(columns) ? columns : [columns];
+    return this;
+  }
+
+  from(table) {
+    this.query.from = table;
+    return this;
+  }
+
+  where(condition) {
+    this.query.where.push(condition);
+    return this;
+  }
+
+  limit(count) {
+    this.query.limit = count;
+    return this;
+  }
+
+  build() {
+    let sql = `SELECT ${this.query.select.join(", ")} FROM ${this.query.from}`;
+
+    if (this.query.where.length) {
+      sql += ` WHERE ${this.query.where.join(" AND ")}`;
+    }
+
+    if (this.query.limit !== null) {
+      sql += ` LIMIT ${this.query.limit}`;
+    }
+
+    return sql;
+  }
+}
+const queryBuilder = new SQLQueryBuilder();
+console.log(
+  queryBuilder
+    .from("Employee")
+    .where("salaray > 50000")
+    .select(["name", "age"])
+    .limit(10)
+    .build(),
+);
