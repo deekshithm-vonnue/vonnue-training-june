@@ -10,9 +10,9 @@ const updateTex = (counter, text) => {
   counter.textContent = text;
 };
 
-const animate = (counter, countTo, duration) => {
+const animate = (counter, countTo, duration, start) => {
   let startTime = null;
-  let currentTime = Date.now();
+  //  let currentTime = Date.now();
 
   const step = (currentTime) => {
     if (!startTime) {
@@ -20,16 +20,16 @@ const animate = (counter, countTo, duration) => {
     }
 
     const progress = Math.min((currentTime - startTime) / duration, 1);
-    console.log(progress);
-    const currentNum = Math.floor(progress * countTo);
-
+    const currentNum = Math.floor(
+      progress * (countTo - Number(start)) + Number(start),
+    );
     updateTex(counter, currentNum);
 
     if (progress < 1) {
       window.requestAnimationFrame(step);
     } else {
       observer.unobserve(counter);
-      window.cancelAnimationFrame(window.requestAnimationFrame(step));
+      // window.cancelAnimationFrame(window.requestAnimationFrame(step));
     }
   };
 
@@ -38,19 +38,15 @@ const animate = (counter, countTo, duration) => {
 
 const counters = document.querySelectorAll(".counter");
 
-// counters.forEach((counter) => {
-//   const countTo = getNumber(counter);
-//   const animationDuration = getSpeed(counter);
-//   animate(counter, countTo, animationDuration);
-// });
-
 let counting = (entries, observer) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       const countTo = getNumber(entry.target);
       const animationDuration = getSpeed(entry.target);
       console.log(countTo);
-      animate(entry.target, countTo, animationDuration);
+      let start = entry.target.textContent;
+      console.log(start);
+      animate(entry.target, countTo, animationDuration, start);
     }
   });
 };
