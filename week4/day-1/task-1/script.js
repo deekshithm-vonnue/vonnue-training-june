@@ -50,17 +50,14 @@ console.log(curry(sum)(1, 2, 3));
 console.log(curry(sum)(2, 4, 6));
 console.log(curry(sum)(2, 1, 8));
 
-const partial = (fn, ...params) => fn(...params);
-const mul = (...args) => {
-  var result = 1;
-  for (const val of args) {
-    result *= val;
-  }
-  console.log(result);
-};
+function partial(fn, ...presetAgrs) {
+  return function (...agrs) {
+    return fn(...presetAgrs, ...agrs);
+  };
+}
 
-//Examples
+// //Examples
 
-partial(mul, 2, 4, 2);
-partial(mul, 1, 4, 2);
-partial(mul, 1, 6, 2);
+console.log(partial(sum, 1, 3)(6));
+console.log(partial(sum, 1)(4, 8));
+console.log(partial(sum, 1)(2, 3));
