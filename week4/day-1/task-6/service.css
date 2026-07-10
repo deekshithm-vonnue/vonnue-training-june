@@ -67,3 +67,9 @@ html {
   gap: 10px;
   background-color: lightblue;
 }
+
+#overlay{
+    position: sticky;
+    top:0;
+   background-color: aqua;
+}

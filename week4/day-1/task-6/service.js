@@ -1,5 +1,9 @@
 import { onClick } from "./js/accordion.js";
-import { liveAnimation, progressBar, liveAnimationOnFetch } from "./js/animation.js";
+import {
+  liveAnimation,
+  progressBar,
+  liveAnimationOnFetch,
+} from "./js/animation.js";
 import { searching } from "./js/livesearch.js";
 import { fetchJSON } from "./js/utils.js";
 
@@ -29,7 +33,7 @@ function render(data) {
 
 const loader = document.getElementById("loader");
 let retries = document.getElementById("retry");
-fetchJSON("https://jsonplaceholder.typicode.com/posts")
+fetchJSON("https://jsonplaceholder.typicode.com/posts?_limit=3")
   .then((data) => {
     render(data);
   })
@@ -48,6 +52,28 @@ retries.addEventListener("click", () => {
   retries.style.display = "none";
 });
 
+//MutationObserver for DOM change
+const config = { attributes: true, childList: true, subtree: true };
+
+const callback = (mutationList, observer) => {
+  for (const mutation of mutationList) {
+  
+    if (mutation.target === document.getElementById("overlay")) return;
+
+    switch (mutation.type) {
+      case "attributes":
+        document.getElementById("overlay").textContent +=
+          `Attribute: ${mutation.attributeName}`;
+        break;
+      case "childList":
+        document.getElementById("overlay").textContent +=
+          `child: ${mutation.target.classList[0]}`;
+        break;
+    }
+  }
+};
 
 
+const wholeObserver = new MutationObserver(callback);
 
+wholeObserver.observe(document.body,config)
