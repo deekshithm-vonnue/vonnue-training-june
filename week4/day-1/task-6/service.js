@@ -57,7 +57,6 @@ const config = { attributes: true, childList: true, subtree: true };
 
 const callback = (mutationList, observer) => {
   for (const mutation of mutationList) {
-  
     if (mutation.target === document.getElementById("overlay")) return;
 
     switch (mutation.type) {
@@ -73,7 +72,33 @@ const callback = (mutationList, observer) => {
   }
 };
 
-
 const wholeObserver = new MutationObserver(callback);
 
-wholeObserver.observe(document.body,config)
+wholeObserver.observe(document.body, config);
+
+// //resizeObserver
+
+// const h2Elem = document.querySelector("h2");
+// const pElem = document.querySelector("p");
+// console.log(h2Elem);
+// const resizeObserver = new ResizeObserver((entries) => {
+//   for (const entry of entries) {
+//     if (entry.contentBoxSize) {
+//       console.log(h2Elem);
+//       const contentBoxSize = entry.contentBoxSize[0];
+//       h2Elem.style.fontSize = `${Math.max(
+//         1.5,
+//         contentBoxSize.inlineSize / 200,
+//       )}rem`;
+//     } else {
+//       h2Elem.style.fontSize = `${Math.max(
+//         1.5,
+//         entry.contentRect.width / 200,
+//       )}rem`;
+//     }
+//   }
+// });
+
+// let targetNodes = document.getElementById("art");
+// console.log(targetNodes);
+// resizeObserver.observe(targetNodes);

@@ -1,6 +1,9 @@
 html {
   scroll-behavior: smooth;
 }
+body{
+    font-size: 22px;
+}
 .accordian {
   width: 100%;
   text-align: start;
