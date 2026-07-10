@@ -1,12 +1,13 @@
 import { onClick } from "./js/accordion.js";
-import { liveAnimation, progressBar } from "./js/animation.js";
+import { liveAnimation, progressBar, liveAnimationOnFetch } from "./js/animation.js";
 import { searching } from "./js/livesearch.js";
 import { fetchJSON } from "./js/utils.js";
 
 onClick();
-liveAnimation();
+liveAnimation(document.getElementsByClassName("articles"));
 progressBar();
 searching();
+liveAnimationOnFetch();
 
 function render(data) {
   let gridContainer = document.createElement("div");
@@ -47,26 +48,6 @@ retries.addEventListener("click", () => {
   retries.style.display = "none";
 });
 
-function liveAnimationOnFetch() {
-  const targetNode = document.getElementById("accordian-section");
 
-  const config = {
-    //attributes: true,
-    childList: true,
-    //subtree: true
-  };
 
-  const callback = (mutationList, observer) => {
-    console.log(mutationList);
-    for (const mutation of mutationList) {
-      if (mutation.type === "childList") {
-        liveAnimation();
-      }
-    }
-  };
-  const observer = new MutationObserver(callback);
 
-  observer.observe(targetNode, config);
-}
-
-liveAnimationOnFetch();

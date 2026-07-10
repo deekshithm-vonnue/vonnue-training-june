@@ -1,4 +1,8 @@
-export function liveAnimation() {
+export function liveAnimation(elementArray) {
+  //console.log(elementArray)
+  let elements = Array.from(elementArray);
+  
+  if(elements.length ===0) return
   const option = {
     root: null,
     rootMargin: "0px",
@@ -9,7 +13,7 @@ export function liveAnimation() {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const element = entry.target;
-        console.log(element);
+
         element.classList.add("visible");
       } else {
         entry.target.classList.remove("visible");
@@ -19,7 +23,7 @@ export function liveAnimation() {
 
   const observer = new IntersectionObserver(callback, option);
 
-  document.querySelectorAll(".articles").forEach((entries) => {
+  elements.forEach((entries) => {
     observer.observe(entries);
   });
 }
@@ -37,9 +41,23 @@ export function progressBar() {
   requestAnimationFrame(setProgressBar);
 }
 
-function liveAnimationOnFetch() {
-  const targetNode = document.getElementsByClassName("grid");
-  console.log(targetNode);
-}
+export function liveAnimationOnFetch() {
+  const targetNode = document.getElementById("accordian-section");
 
-liveAnimationOnFetch();
+  const config = {
+    //attributes: true,
+    childList: true,
+    //subtree: true
+  };
+
+  const callback = (mutationList, observer) => {
+    for (const mutation of mutationList) {
+      if (mutation.type === "childList") {
+        liveAnimation(mutation.addedNodes[0].childNodes);
+      }
+    }
+  };
+  const observer = new MutationObserver(callback);
+
+  observer.observe(targetNode, config);
+}
