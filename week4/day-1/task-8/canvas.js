@@ -249,3 +249,11 @@ function redrawChart() {
     ctx.fillText(tooltipText, barX + barWidth / 2, tooltipY + 20);
   }
 }
+
+function saveCanvas(){
+ const charImg = document.getElementById("chartCanvas");
+ const dataURL = charImg.toDataURL("PNG")
+ console.log(dataURL)
+ const exporting = document.getElementById("export")
+  exporting.href = dataURL;
+}
