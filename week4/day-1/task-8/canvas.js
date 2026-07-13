@@ -250,10 +250,10 @@ function redrawChart() {
   }
 }
 
-function saveCanvas(){
- const charImg = document.getElementById("chartCanvas");
- const dataURL = charImg.toDataURL("PNG")
- console.log(dataURL)
- const exporting = document.getElementById("export")
+function saveCanvas() {
+  const charImg = document.getElementById("chartCanvas");
+  const dataURL = charImg.toDataURL("PNG");
+  console.log(dataURL);
+  const exporting = document.getElementById("export");
   exporting.href = dataURL;
 }

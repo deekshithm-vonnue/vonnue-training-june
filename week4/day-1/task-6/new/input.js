@@ -4,7 +4,7 @@ const h1Elem = document.querySelector("h1");
 const resizeObserver = new ResizeObserver((entries) => {
   for (const entry of entries) {
     if (entry.contentBoxSize) {
-  //    console.log(h1Elem);
+      console.log(h1Elem);
       const contentBoxSize = entry.contentBoxSize[0];
       h1Elem.style.fontSize = `${Math.max(
         1.5,
@@ -18,7 +18,7 @@ const resizeObserver = new ResizeObserver((entries) => {
     }
   }
 
- // console.log("Size changed");
+  // console.log("Size changed");
 });
 
 let obj = document.getElementById("overlay");

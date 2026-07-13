@@ -30,14 +30,12 @@ dialog {
   overflow: hidden;
 }
 
-
-.gallery-image{
+.gallery-image {
   min-height: 500px;
 }
 
-#mini-header{
+#mini-header {
   position: sticky;
   top: 20px;
   text-align: right;
-  
 }

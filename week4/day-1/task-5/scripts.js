@@ -86,5 +86,3 @@ function handleEnd(e) {
 overImg[0].addEventListener("touchstart", handleStart);
 
 overImg[0].addEventListener("touchend", handleEnd);
-
-

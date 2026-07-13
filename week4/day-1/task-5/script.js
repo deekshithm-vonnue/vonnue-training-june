@@ -2,7 +2,7 @@
 
 let options = {
   root: document,
-  rootMargin: "0% 0% -75% 0%",
+  rootMargin: "0% 0% -55% 0%",
   threshold: 1.0,
 };
 
@@ -26,18 +26,20 @@ let option = {
   rootMargin: "0px",
   threshold: 0.1,
 };
-let observers= new IntersectionObserver(miniHeading, option);
+let observers = new IntersectionObserver(miniHeading, option);
 
-const cards =  document.querySelectorAll(".card");
+const cards = document.querySelectorAll(".card");
 
-cards.forEach((card)=>{
-    observers.observe(card)
-})
+cards.forEach((card) => {
+  observers.observe(card);
+});
 
-function miniHeading(entries,observer){
-      entries.forEach((entry)=>{
-       if(entry.isIntersecting) {
-        console.log(entry.target)
-        document.getElementById("mini-header").textContent=entry.target.getElementsByClassName("heading")[0].textContent
-      }})
+function miniHeading(entries, observer) {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      console.log(entry.target);
+      document.getElementById("mini-header").textContent =
+        entry.target.getElementsByClassName("heading")[0].textContent;
+    }
+  });
 }

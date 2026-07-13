@@ -1,8 +1,8 @@
 html {
   scroll-behavior: smooth;
 }
-body{
-    font-size: 22px;
+body {
+  font-size: 22px;
 }
 .accordian {
   width: 100%;
@@ -71,8 +71,8 @@ body{
   background-color: lightblue;
 }
 
-#overlay{
-    position: sticky;
-    top:0;
-   background-color: aqua;
+#overlay {
+  position: sticky;
+  top: 0;
+  background-color: aqua;
 }
