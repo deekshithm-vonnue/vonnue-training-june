@@ -8,9 +8,7 @@ class BufferedVirtualScroll {
 
     this.setupContainer();
     this.render();
-    this.container.addEventListener("scroll", () => {
-      this.handleScroll();
-    });
+    this.container.addEventListener("scroll", () => this.handleScroll());
 
     this.ticking = false;
   }
@@ -56,8 +54,10 @@ class BufferedVirtualScroll {
 
     for (let i = startIndex; i <= endIndex; i++) {
       const item = document.createElement("div");
-      item.style.position = "absoulte";
-      item.style.top = `${i * this.itemHeight}px`;
+      item.style.position = "absolute";
+      item.style.border = "1px solid black";
+      item.style.maxWidth = "400px";
+      item.style.transform = `translateY(${i * this.itemHeight}px)`;
       item.style.height = `${this.itemHeight}px`;
       item.style.width = "100%";
       item.textContent = this.items[i];
@@ -70,4 +70,4 @@ class BufferedVirtualScroll {
 const container = document.getElementById("scroll-container");
 
 const items = Array.from({ length: 10000 }, (_, i) => `Item ${i + 1}`);
-new BufferedVirtualScroll(container,items,300)
+new BufferedVirtualScroll(container, items, 300);
