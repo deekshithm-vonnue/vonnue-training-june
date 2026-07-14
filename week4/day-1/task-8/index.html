@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas Chart</title>
+  </head>
+  <body>
+    <div style="display: flex; flex-direction: column; align-items: center">
+      <div>
+        <canvas id="chartCanvas" width="800" height="400"></canvas>
+      </div>
+      <a id="export" style="width: 140px" onclick="saveCanvas()" download
+        >Export as PNG</a
+      >
+    </div>
+
+    <script type="text/javascript" src="canvas.js"></script>
+  </body>
+</html>
