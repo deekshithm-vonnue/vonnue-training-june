@@ -1,6 +1,6 @@
 import { FormValidator } from "../js/validator.js";
 const form = document.querySelector("form");
-
+let disable = false;
 const rules = {
   name: [{ name: "required" }, { name: "minlength", n: 2 }],
   email: [
@@ -30,7 +30,7 @@ const rules = {
 const validator = new FormValidator(form, rules);
 const loading = document.getElementById("loading");
 form.addEventListener("submit", (event) => {
-  loading.style.display = "flex";
+  if (!disable) loading.style.display = "flex";
   event.preventDefault();
   setTimeout(() => {
     loading.style.display = "none";
@@ -43,3 +43,9 @@ form.addEventListener("submit", (event) => {
     }, 2000);
   }
 });
+
+console.log(navigator.connection);
+
+if (navigator.connection.rtt < 100) {
+  disable = true;
+}
