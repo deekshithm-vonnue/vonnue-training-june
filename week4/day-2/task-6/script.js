@@ -7,12 +7,12 @@ window.addEventListener("beforeinstallprompt", (event) => {
   installPrompt = event;
   button.removeAttribute("hidden");
 });
-  button.addEventListener("click", async () => {
-    if (!installPrompt) {
-      return;
-    }
-    const result = await installPrompt.prompt();
-    console.log(`Install prompt was: ${result.outcome}`);
-    installPrompt = null;
-    button.setAttribute("hidden", "");
-  });
+button.addEventListener("click", async () => {
+  if (!installPrompt) {
+    return;
+  }
+  const result = await installPrompt.prompt();
+  console.log(`Install prompt was: ${result.outcome}`);
+  installPrompt = null;
+  button.setAttribute("hidden", "");
+});

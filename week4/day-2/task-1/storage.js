@@ -67,15 +67,11 @@ if (!indexedDB) {
 const request = indexedDB.open("carDB", 1);
 
 request.onupgradeneeded = function () {
-  
   const db = request.result;
-
 
   const store = db.createObjectStore("cars", { keyPath: "id" });
 
-
   store.createIndex("cars_colour", ["colour"], { unique: false });
-
 
   store.createIndex("colour_and_make", ["colour", "make"], {
     unique: false,

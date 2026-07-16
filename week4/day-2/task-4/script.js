@@ -63,7 +63,7 @@ class BufferedVirtualScroll {
     this.content.innerHTML = "";
 
     const fragment = document.createDocumentFragment();
-    
+
     for (let i = startIndex; i <= endIndex; i++) {
       const item = document.createElement("div");
       item.style.position = "absolute";
@@ -110,5 +110,5 @@ const observer = new PerformanceObserver((list) => {
     }
   }
 });
-setTimeout(()=> container.style.display = "none",1000);
+setTimeout(() => (container.style.display = "none"), 1000);
 observer.observe({ type: "layout-shift", buffered: true });
