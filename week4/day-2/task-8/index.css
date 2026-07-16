@@ -50,9 +50,7 @@
   position: absolute;
   top: 100px;
   left: 200px;
-  transition:
-    transform 1s ease,
-   
+  transition: transform 1s ease;
 }
 #box-2:hover {
   transform: translate(-50px, -100px);
