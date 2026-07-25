@@ -8,7 +8,6 @@ class FormValidator {
     const fieldRules = this.rules[field.id];
     const input = field;
     if (!input) {
-      console.log("hello");
       return false;
     }
 
@@ -64,7 +63,6 @@ class FormValidator {
     }
 
     if (!fieldIsValid) {
-      console.log("hello");
       input.classList.add("is-invalid");
       input.classList.remove("is-valid");
       if (span) span.textContent = errorMessage;
