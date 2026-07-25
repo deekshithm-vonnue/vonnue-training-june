@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="script.js" defer></script>
+    <title>Clipboard, Notifications and Geolocation</title>
+  </head>
+  <body>
+    <div>
+      <input type="text" value="Hello world" id="myInput" />
+      <button onClick="copy()">copy</button>
+    </div>
+    <br /><br />
+    <button onClick="notify()" id="notify">Notify me</button> <br /><br />
+
+    <form id="form" autocomplete="on">
+      <label for="name">Name</label>
+      <input type="text" name="name" id="name" /><span></span><br /><br />
+      <label for="email">Email</label>
+      <input name="email" id="email" /><span></span><br /><br />
+      <label for="phone">Phone</label>
+      <input type="tel" name="phone" id="phone" /><span></span><br /><br />
+      <label for="location">Location</label>
+      <input type="text" name="location" id="location" /><span></span
+      ><br /><br />
+      <label for="department">Department</label>
+      <select name="department" id="department">
+        <option value="Development">Development</option>
+        <option value="operation">Operation</option></select
+      ><br /><br />
+      <label for="message">Message</label><br /><br />
+      <textarea id="message" rows="10" cols="30"></textarea><span></span
+      ><br /><br />
+      <label for="newletter">Subscribe to our weekly newsletter</label>
+      <input type="checkbox" id="newletter" name="newletter" /><br /><br />
+      <button type="submit">Submit</button>
+    </form>
+
+    <button id="share">Share</button>
+  </body>
+</html>

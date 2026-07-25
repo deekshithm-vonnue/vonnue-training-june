@@ -1,0 +1,57 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.counter {
+  width: 100vh;
+  height: 100vh;
+  background-color: aqua;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#progress-bar {
+  width: 100%;
+  height: 100px;
+  background-color: aquamarine;
+  will-change: transform;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.animate-container {
+  position: relative;
+}
+
+#box-1 {
+  width: 100px;
+  height: 100px;
+  background-color: blue;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition:
+    top 1s ease,
+    left 1s ease;
+}
+
+#box-1:hover {
+  top: 50px;
+  left: 100px;
+}
+
+#box-2 {
+  width: 100px;
+  height: 100px;
+  background-color: brown;
+  position: absolute;
+  top: 100px;
+  left: 200px;
+  transition: transform 1s ease;
+}
+#box-2:hover {
+  transform: translate(-50px, -100px);
+}
