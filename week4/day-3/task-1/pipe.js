@@ -5,4 +5,4 @@ const pipe =
   (args) =>
     fns.reduce((acc, fn) => fn(acc), args);
 
-  module.exports = pipe;
+module.exports = pipe;

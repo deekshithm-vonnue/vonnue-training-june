@@ -4,4 +4,4 @@ const compose =
   (args) =>
     fns.reduceRight((acc, fn) => fn(acc), args);
 
-  module.exports=compose
+module.exports = compose;

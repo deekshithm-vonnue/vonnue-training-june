@@ -11,6 +11,5 @@ test("EventEmiiter", () => {
 
   expect(mockListener.mock.calls).toHaveLength(1);
   expect(mockListener.mock.calls[0][0]).toBe("user added succesfully");
-  expect(mockListener).toHaveBeenCalledWith("user added succesfully")
+  expect(mockListener).toHaveBeenCalledWith("user added succesfully");
 });
-

@@ -11,5 +11,4 @@ function curry(func) {
   };
 }
 
-
 module.exports = curry;

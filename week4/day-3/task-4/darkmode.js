@@ -1,5 +1,5 @@
-function init(){
-    let theme = localStorage.getItem("data-theme")
+function init() {
+  let theme = localStorage.getItem("data-theme");
 }
 
-module.exports=init
+module.exports = init;
