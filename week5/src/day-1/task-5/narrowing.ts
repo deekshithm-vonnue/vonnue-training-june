@@ -5,7 +5,7 @@ function processInput(value: string | number | boolean | null | undefined) {
     console.log("number: " + value);
   } else if (typeof value == "boolean") {
     console.log("boolean: " + value);
-  } else if ( value === null) {
+  } else if (value === null) {
     console.log("null: " + value);
   } else if (typeof value === "undefined") {
     console.log("undefined: " + value);
@@ -42,8 +42,8 @@ function getArea(shape: Shape): number {
       area = shape.w * shape.h;
       break;
     default:
-      const differnetType: never = shape;
-      return differnetType;
+      const _exhaustive: never = shape;
+      return _exhaustive;
   }
   return area;
 }
@@ -81,4 +81,3 @@ let rectangle: Shape = {
 
 console.log(getArea(circle));
 console.log(getArea(rectangle));
-
