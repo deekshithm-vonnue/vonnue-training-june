@@ -9,10 +9,10 @@ function processInput(value) {
     else if (typeof value == "boolean") {
         console.log("boolean: " + value);
     }
-    else if (typeof value == null) {
+    else if (value === null) {
         console.log("null: " + value);
     }
-    else if (typeof value == undefined) {
+    else if (typeof value === "undefined") {
         console.log("undefined: " + value);
     }
 }
