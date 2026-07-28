@@ -1,5 +1,5 @@
 function debounce(func: Function, delay: number = 100) {
-  let timeout: number;
+  let timeout: ReturnType<typeof setTimeout>;
   return function (this: void, ...args: Array<unknown>) {
     clearTimeout(timeout);
     timeout = setTimeout(() => {

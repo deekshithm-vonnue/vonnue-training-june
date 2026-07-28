@@ -34,8 +34,8 @@ function getArea(shape) {
             area = shape.w * shape.h;
             break;
         default:
-            const differnetType = shape;
-            return differnetType;
+            const _exhaustive = shape;
+            return _exhaustive;
     }
     return area;
 }
