@@ -9,7 +9,7 @@ function debounce(func: Function, delay: number = 100) {
 }
 
 //Testing
-function prints() {
+function prints(): void {
   console.log("hello");
 }
 

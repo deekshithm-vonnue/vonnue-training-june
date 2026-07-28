@@ -48,3 +48,11 @@ function updateUser(user, changes) {
 }
 const user1Update = updateUser(user5, { id: 30, name: "rida" });
 console.log(user1Update);
+let company1 = {
+    name: "xenon",
+    ceo: "Deekshith",
+};
+//Type alias
+// type School ={
+//     id: number
+// }
