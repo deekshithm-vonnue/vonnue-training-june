@@ -1,3 +1,4 @@
+"use strict";
 let permission = {
     read: true,
     write: true,
@@ -18,6 +19,5 @@ const user_3 = {
         city: "Wayand",
     },
 };
-const canRead = getPermission('read');
+const canRead = getPermission("read");
 console.log(canRead);
-export {};

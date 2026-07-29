@@ -1,4 +1,3 @@
-import { write } from "node:fs";
 
 //Implement Readonly<T> from scratch
 type MyReadonly<T> = { readonly [K in keyof T]: T[K] };
@@ -19,9 +18,9 @@ let permission = {
   execute: false,
 };
 
-type PermissionKey = keyof typeof permission
-function getPermission(key: PermissionKey){
-  return permission[key]
+type PermissionKey = keyof typeof permission;
+function getPermission(key: PermissionKey): boolean {
+  return permission[key];
 }
 // <-------------------------------------------------------------------Test---------------------------->
 
@@ -47,7 +46,7 @@ interface List {
 const list1: MyPartial<List> = {
   name: "Diary Milk",
 };
-console.log(list1)
+console.log(list1);
 //Testing DeepPartial
 interface Address {
   street: string;
@@ -64,5 +63,5 @@ const user_3: DeepPartial<User> = {
   },
 };
 
-const canRead=getPermission('read')
-console.log(canRead)
+const canRead = getPermission("read");
+console.log(canRead);
