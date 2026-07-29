@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    // "strict": true,
+    "module": "es2022",
+    "target": "es2022",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "esModuleInterop": true
+  },
+  "include": ["./src/types/test_library", "**/*.ts", "./lib/**.ts"]
+}
