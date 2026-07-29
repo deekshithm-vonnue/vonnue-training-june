@@ -52,6 +52,7 @@ let data2 = {
     password: "dkskghbfj",
 };
 _users.push(data2);
+//Testing LoadingState
 let state1 = {
     status: "idle",
 };
