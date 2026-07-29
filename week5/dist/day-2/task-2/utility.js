@@ -1,3 +1,4 @@
+"use strict";
 let users = [];
 function updateUser(id, changes) {
     return new Promise((resolve, reject) => {
@@ -83,4 +84,3 @@ const chart = {
     gender: "male"
 };
 console.log("config testing, age: " + chart.age);
-export {};
