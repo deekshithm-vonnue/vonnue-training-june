@@ -1,5 +1,3 @@
-import { error } from "node:console";
-
 interface User {
   id: string;
   name: string;

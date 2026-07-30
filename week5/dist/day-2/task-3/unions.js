@@ -1,3 +1,4 @@
+"use strict";
 function handleResponse(response) {
     if (response.success) {
         console.log("successfully fetched");
@@ -71,4 +72,3 @@ console.log(viewResponse(state1));
 console.log(viewResponse(state2));
 console.log(viewResponse(state3));
 console.log(viewResponse(state4));
-export {};
