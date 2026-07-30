@@ -1,11 +1,3 @@
-// const initialState = {
-//   route: {
-//     path: "/",
-//     params: {},
-//   },
-//   movies: [],
-//   user: "Deekshith",
-// };
 interface Task {
   id: number;
   name: string;
