@@ -1,0 +1,20 @@
+{
+  "name": "week5",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tcs",
+    "watch": "tcs --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.1.2"
+  },
+  "imports": {
+    "#some_library": "./src/day-1/task-7/types/some_library.js"
+  }
+}
