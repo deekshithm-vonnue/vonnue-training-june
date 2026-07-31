@@ -8,13 +8,13 @@ abstract class Shape {
   static create(type: "circle" | "rect" | "triangle", ...args: number[]) {
     switch (type) {
       case "circle":
-        return new Circle(args[0]);
+        return new Circle(...(args as [number]));
 
       case "rect":
-        return new Rectangle(args[0], args[1]);
+        return new Rectangle(...(args as [number,number]));
 
       case "triangle":
-        return new Triangle(args[0], args[1], args[2]);
+        return new Triangle(...(args as [number,number,number]));
 
       default:
         const _exhaustiveCheck: never = type;
@@ -61,7 +61,7 @@ class Triangle implements Shape {
 
   area(): number {
     let s = (this.a + this.b + this.c) / 2;
-    console.log(s)
+    console.log(s);
     return Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c));
   }
 
@@ -84,11 +84,11 @@ console.log("Area: " + circle.area());
 console.log("Perimeter: " + circle.perimeter());
 
 console.log("---------Rectangle---------");
-const rect = Shape.create("rect", 10,20);
+const rect = Shape.create("rect", 10, 20);
 console.log("Area: " + rect.area());
 console.log("Perimeter: " + rect.perimeter());
 
 console.log("---------Triangle---------");
-const tri = Shape.create("triangle", 10,20,20);
+const tri = Shape.create("triangle", 10, 20, 20);
 console.log("Area: " + tri.area());
 console.log("Perimeter: " + tri.perimeter());

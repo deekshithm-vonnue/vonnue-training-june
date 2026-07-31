@@ -6,11 +6,11 @@ class Shape {
     static create(type, ...args) {
         switch (type) {
             case "circle":
-                return new Circle(args[0]);
+                return new Circle(...args);
             case "rect":
-                return new Rectangle(args[0], args[1]);
+                return new Rectangle(...args);
             case "triangle":
-                return new Triangle(args[0], args[1], args[2]);
+                return new Triangle(...args);
             default:
                 const _exhaustiveCheck = type;
                 return _exhaustiveCheck;
