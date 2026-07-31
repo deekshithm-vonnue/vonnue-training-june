@@ -69,7 +69,6 @@ users.on("userRemoved", (id) => {
 users.on("userUpdated", (id, changes) => {
     console.log(`user with ${id} is changed with changes:`, changes);
 });
-users.userAdd({ id: "1", name: "Deekshith" });
 users.userUpdated("1", { name: "rida" });
 users.userAdd({ id: "2", name: "Deekshith" });
 console.log(users.users);
