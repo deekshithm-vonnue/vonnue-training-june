@@ -1,4 +1,3 @@
-const form = document.querySelector("form");
 class FormValidator {
     form;
     rules;
@@ -8,97 +7,110 @@ class FormValidator {
     }
     validate(field) {
         const fieldRules = this.rules[field.id];
-        console.log(fieldRules);
+        // console.log(fieldRules)
         const input = field;
         if (!input)
-            return;
+            return { valid: true, errors: {} };
         const value = input.value;
-        const span = input.nextElementSibling;
+        let id = field.id;
         let fieldIsValid = true;
         let errorMessage = "";
-        for (const rule of fieldRules) {
+        let errors = {};
+        for (let rule in fieldRules) {
             let ruleIsValid = true;
-            switch (rule.name) {
+            switch (rule) {
                 case "required":
-                    ruleIsValid = value.trim() !== "";
-                    if (!ruleIsValid)
+                    ruleIsValid = typeof value === "string" && value.trim() !== "" || typeof value === "number";
+                    if (!ruleIsValid) {
                         errorMessage = "This field is required";
+                        errors[id] = errorMessage;
+                    }
                     break;
-                case "minlength":
-                    ruleIsValid = value.length >= rule.n;
-                    if (!ruleIsValid)
-                        errorMessage = `Minimum length is ${rule.n} characters`;
+                case "minLength":
+                    const minLength = fieldRules?.minLength;
+                    ruleIsValid =
+                        typeof minLength === "number" &&
+                            typeof value === "string" &&
+                            value.length >= minLength;
+                    if (!ruleIsValid) {
+                        errorMessage = `Minimum length is ${minLength} characters`;
+                        errors[id] = errorMessage;
+                    }
                     break;
-                case "maxlength":
-                    ruleIsValid = value.length <= rule.n;
-                    if (!ruleIsValid)
-                        errorMessage = `Maximum length is ${rule.n} characters`;
+                case "maxLength":
+                    const maxLength = fieldRules?.maxLength;
+                    ruleIsValid =
+                        typeof maxLength === "number" &&
+                            typeof value === "string" &&
+                            value.length <= maxLength;
+                    if (!ruleIsValid) {
+                        errorMessage = `Maximum length is ${maxLength} characters`;
+                        errors[id] = errorMessage;
+                    }
                     break;
                 case "pattern":
-                    ruleIsValid = rule.regex.test(value);
-                    if (!ruleIsValid)
+                    if (fieldRules.pattern && typeof value === "string")
+                        ruleIsValid = fieldRules.pattern.test(value);
+                    if (!ruleIsValid) {
                         errorMessage = "Invalid format";
-                    break;
-                case "email":
-                    const emailRegex = rule.emailRegex;
-                    ruleIsValid = emailRegex.test(value);
-                    if (!ruleIsValid)
-                        errorMessage = "Invalid email address";
-                    break;
-                case "match":
-                    const target = this.form.elements[rule.otherField];
-                    ruleIsValid = value === target.value;
-                    if (!ruleIsValid)
-                        errorMessage = "Mismatch in fields";
+                        errors[id] = errorMessage;
+                    }
                     break;
                 case "custom":
-                    ruleIsValid = rule.fn(value);
-                    if (!ruleIsValid)
-                        errorMessage = "Invalid input: age must be minimum 18";
-                    break;
+                    let resultValue;
+                    if (fieldRules["custom"])
+                        resultValue = fieldRules.custom(value);
+                    if (typeof resultValue == "string") {
+                        ruleIsValid = false;
+                        errorMessage = resultValue;
+                        errors[id] = errorMessage;
+                        break;
+                    }
             }
             if (!ruleIsValid) {
                 fieldIsValid = false;
                 break;
             }
         }
-        if (!fieldIsValid) {
-            input.classList.add("is-invalid");
-            input.classList.remove("is-valid");
-            if (span)
-                span.textContent = errorMessage;
-        }
-        else {
-            input.classList.add("is-valid");
-            input.classList.remove("is-invalid");
-            if (span)
-                span.textContent = "";
-        }
-        return fieldIsValid;
+        return { valid: fieldIsValid, errors: errors };
     }
     validateAll() {
-        let result;
+        let result = { valid: true, errors: {} };
         Object.keys(this.rules).forEach((key) => {
-            result ^= this.validate(this.form[key]);
+            let validate = this.validate({ id: key, value: this.form[key] });
+            if (!validate.valid)
+                result.valid = false;
+            Object.assign(result.errors, validate.errors);
         });
         return result;
     }
 }
-const validator = new FormValidator(form, rules);
+const form1 = {
+    userName: "Deekshith",
+    password: "deegfsdsrdfgsdgfsfgd",
+    age: 20,
+};
+let rules = {
+    userName: { required: true, minLength: 8 },
+    password: { required: true, minLength: 8 },
+    age: {
+        required: true,
+        custom: (age) => {
+            if (typeof age === "number" && age < 18) {
+                return "Age should be greater than 18";
+            }
+            return null;
+        },
+    },
+};
+const validator = new FormValidator(form1, rules);
+console.log(validator.validateAll());
+const form2 = {
+    userName: "Dee",
+    password: "dee",
+    age: 13,
+};
+const validator2 = new FormValidator(form2, rules);
+console.log(validator2.validateAll());
 export {};
-// form.addEventListener(
-//   "blur",
-//   (e) => {
-//     console.log(e.target);
-//     e.preventDefault();
-//     validator.validate(e.target);
-//   },
-//   true,
-// );
-// form.addEventListener("submit", (e) => {
-//   e.preventDefault();
-//   if (validator.validateAll()) {
-//     alert("Form submitted successfully!");
-//   }
-// });
 //# sourceMappingURL=formvalidator.js.map
