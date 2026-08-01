@@ -1,4 +1,3 @@
-"use strict";
 class Subject {
     observers;
     constructor() {
@@ -40,6 +39,7 @@ class CommandHistory {
     }
 }
 // <-------------------------------------------Test------------------------------
+///Testing Subject class
 const subject = new Subject();
 let observer = {
     update(data) {
@@ -91,3 +91,5 @@ commandHistory.redo();
 console.log(count);
 commandHistory.executeCommand(square);
 console.log(count);
+export {};
+//# sourceMappingURL=pattern.js.map

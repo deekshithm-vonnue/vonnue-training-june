@@ -1,5 +1,5 @@
-"use strict";
 // type AnyListerner = (...args: unknown[]) => void;
+export {};
 // interface Events {
 //   [key: string]: AnyListerner[];
 // }
@@ -43,3 +43,4 @@
 // }
 // emitter.on("print", consoling);
 // emitter.emit("print", "Deekshith");
+//# sourceMappingURL=typedEventEmitter.js.map

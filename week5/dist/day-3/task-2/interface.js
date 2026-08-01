@@ -1,4 +1,3 @@
-"use strict";
 class Documents {
     document;
     constructor(document) {
@@ -57,3 +56,5 @@ documents.fromJSON(obj2);
 console.log(documents.toJSON());
 console.log("------plain object------");
 console.log(plainObj.toJSON());
+export {};
+//# sourceMappingURL=interface.js.map

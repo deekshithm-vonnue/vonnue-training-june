@@ -1,4 +1,3 @@
-"use strict";
 class TypedEventEmiiter {
     events;
     constructor() {
@@ -74,3 +73,5 @@ users.userAdd({ id: "2", name: "Deekshith" });
 console.log(users.users);
 users.userRemoved("1");
 console.log(users.users);
+export {};
+//# sourceMappingURL=event.js.map

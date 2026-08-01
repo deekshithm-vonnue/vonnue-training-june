@@ -1,4 +1,3 @@
-"use strict";
 class Shape {
     describe() {
         console.log("This is shape abstract class");
@@ -85,3 +84,5 @@ console.log("---------Triangle---------");
 const tri = Shape.create("triangle", 10, 20, 20);
 console.log("Area: " + tri.area());
 console.log("Perimeter: " + tri.perimeter());
+export {};
+//# sourceMappingURL=abstract.js.map

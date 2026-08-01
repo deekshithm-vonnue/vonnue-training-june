@@ -1,3 +1,4 @@
+import {subtract} from "./types/math.js"
 interface Users {
   name: string;
 }
@@ -5,11 +6,13 @@ interface Users {
   email: string;
 }
 
-interface Array<T> {
-  sum: T extends number ? () => number : never;
-}
-interface Window {
-  addState: Appstate;
+declare global {
+  interface Array<T> {
+    sum: T extends number ? () => number : never;
+  }
+  interface Window {
+    addState: Appstate;
+  }
 }
 
 Array.prototype.sum = function (): number {
@@ -33,8 +36,8 @@ let user: Users = {
 //   loggedIn: true,
 // };
 
-// const difference = subtract(10, 4);
-// console.log('Difference:', difference);
+const difference = subtract(10, 4);
+console.log('Difference:', difference);
 
 const num = [1, 2, 4, 3];
 
